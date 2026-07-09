@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flex & Flow Studio | Premium Wellness Experience</title>
+  <meta name="description" content="Flex & Flow Studio - A premium wellness and yoga space to breathe, move, and belong. Explore classes, schedule, testimonials, and begin your journey." />
+  <meta name="theme-color" content="#f4efe8" />
+  <meta property="og:title" content="Flex & Flow Studio" />
+  <meta property="og:description" content="Luxury wellness experience with expert-led yoga, mindfulness, and community sessions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1599447332412-6bc6830c815a?auto=format&fit=crop&w=1600&q=80" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/output.css" />
+</head>
+<body class="bg-cream dark:bg-oliveDark/95 selection:bg-gold/30">
+  <div class="loading-screen" id="loadingScreen" aria-live="polite" aria-label="Loading screen">
+    <div class="text-center px-6">
+      <p class="uppercase tracking-[0.45em] text-[0.64rem] text-roseSoft/90">Flex & Flow Studio</p>
+      <h1 class="font-display text-5xl sm:text-6xl mt-2">Breathe Into Balance</h1>
+      <div class="w-64 h-[2px] bg-white/20 mt-6 mx-auto overflow-hidden rounded-full">
+        <div id="loaderLine" class="h-full bg-gradient-to-r from-roseSoft via-[#e8c27c] to-[#86a08b] w-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="mouse-spotlight" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <div class="fixed right-5 top-1/2 -translate-y-1/2 z-50 hidden xl:flex flex-col gap-3" id="sectionDots" aria-label="Section navigation">
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-charcoal/25 dark:bg-cream/35 transition" data-target="hero" aria-label="Go to Hero"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-charcoal/25 dark:bg-cream/35 transition" data-target="about" aria-label="Go to About"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-charcoal/25 dark:bg-cream/35 transition" data-target="schedule" aria-label="Go to Schedule"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-charcoal/25 dark:bg-cream/35 transition" data-target="services" aria-label="Go to Services"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-charcoal/25 dark:bg-cream/35 transition" data-target="gallery" aria-label="Go to Gallery"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-charcoal/25 dark:bg-cream/35 transition" data-target="testimonials" aria-label="Go to Testimonials"></button>
+    <button class="nav-dot w-2.5 h-2.5 rounded-full bg-charcoal/25 dark:bg-cream/35 transition" data-target="contact" aria-label="Go to Contact"></button>
+  </div>
+
+  <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-60 transition duration-500">
+    <nav class="glass rounded-2xl px-3 sm:px-4 py-2.5 border border-white/50 shadow-soft" aria-label="Main navigation">
+      <div class="flex items-center justify-between gap-2">
+        <a href="#hero" class="group flex items-center gap-2">
+          <div class="w-10 h-10 rounded-xl bg-white/85 grid place-items-center shadow">
+            <span class="font-display font-bold text-2xl gold-text">F</span>
+          </div>
+          <div>
+            <p class="font-display text-lg leading-4">Flex & Flow</p>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-charcoal/70 dark:text-cream/70">Studio</p>
+          </div>
+        </a>
+
+        <ul class="hidden lg:flex items-center gap-6 text-sm text-charcoal/80 dark:text-cream/80" id="navLinks">
+          <li><a href="#about" class="nav-link hover:text-gold transition">About</a></li>
+          <li><a href="#schedule" class="nav-link hover:text-gold transition">Schedule</a></li>
+          <li><a href="#services" class="nav-link hover:text-gold transition">Services</a></li>
+          <li><a href="#gallery" class="nav-link hover:text-gold transition">Gallery</a></li>
+          <li><a href="#testimonials" class="nav-link hover:text-gold transition">Testimonials</a></li>
+          <li><a href="#contact" class="nav-link hover:text-gold transition">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2">
+          <button id="darkToggle" class="magnetic px-3 py-2 rounded-xl border border-charcoal/15 dark:border-cream/20 text-xs sm:text-sm hover:border-gold transition" aria-label="Toggle dark mode">Theme</button>
+          <a href="#contact" class="magnetic px-4 py-2 rounded-xl bg-oliveDark text-cream text-xs sm:text-sm hover:bg-charcoal transition shadow-soft">Book Session</a>
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl border border-charcoal/20 dark:border-cream/25" aria-label="Open mobile menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="lg:hidden max-h-0 overflow-hidden transition-all duration-500">
+        <ul class="pt-3 pb-1 flex flex-col gap-2 text-sm">
+          <li><a href="#about" class="block px-2 py-2 rounded-lg hover:bg-white/50 dark:hover:bg-white/10">About</a></li>
+          <li><a href="#schedule" class="block px-2 py-2 rounded-lg hover:bg-white/50 dark:hover:bg-white/10">Schedule</a></li>
+          <li><a href="#services" class="block px-2 py-2 rounded-lg hover:bg-white/50 dark:hover:bg-white/10">Services</a></li>
+          <li><a href="#gallery" class="block px-2 py-2 rounded-lg hover:bg-white/50 dark:hover:bg-white/10">Gallery</a></li>
+          <li><a href="#testimonials" class="block px-2 py-2 rounded-lg hover:bg-white/50 dark:hover:bg-white/10">Testimonials</a></li>
+          <li><a href="#contact" class="block px-2 py-2 rounded-lg hover:bg-white/50 dark:hover:bg-white/10">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section id="hero" class="min-h-screen hero-bg relative overflow-hidden pt-28 sm:pt-32">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/40 to-cream dark:to-oliveDark"></div>
+      <div class="absolute -top-20 -left-10 w-72 h-72 rounded-full bg-roseSoft/30 blur-3xl animate-blob"></div>
+      <div class="absolute top-[28%] -right-20 w-80 h-80 rounded-full bg-gold/20 blur-3xl animate-blob" style="animation-delay: 1.5s"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-20 md:pb-24">
+        <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-end">
+          <div class="text-ivory">
+            <p class="hero-eyebrow uppercase tracking-[0.35em] text-xs text-roseSoft/90">Elevated Wellness Studio</p>
+            <h1 class="hero-title font-display text-[2.8rem] sm:text-[4.2rem] leading-[0.92] mt-5 max-w-3xl">
+              Flex & Flow
+              <span class="block gradient-text">Studio</span>
+            </h1>
+            <p class="hero-sub mt-6 max-w-xl text-sm sm:text-base text-cream/90">
+              Move. Breathe. Build balance. Find calm. Discover a thoughtful sanctuary where mindful movement, strength, and stillness come together beautifully.
+            </p>
+
+            <div class="hero-actions mt-8 flex flex-wrap gap-3">
+              <a href="#contact" class="magnetic group relative overflow-hidden px-6 py-3 rounded-full bg-gold text-charcoal font-semibold shadow-luxe">
+                <span class="relative z-10">Join a Class</span>
+                <span class="absolute inset-0 translate-y-full group-hover:translate-y-0 transition duration-300 bg-white/35"></span>
+              </a>
+              <a href="#about" class="magnetic px-6 py-3 rounded-full border border-cream/45 text-cream hover:bg-cream/10 transition">Explore Story</a>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-4 hero-stats">
+            <article class="glass rounded-2xl p-4 text-cream shadow-luxe">
+              <p class="text-[0.65rem] tracking-[0.25em] uppercase text-cream/70">Members</p>
+              <p class="font-display text-4xl mt-1"><span class="counter" data-count="500">0</span>+</p>
+              <p class="text-xs text-cream/70">Happy community members</p>
+            </article>
+            <article class="glass rounded-2xl p-4 text-cream shadow-luxe">
+              <p class="text-[0.65rem] tracking-[0.25em] uppercase text-cream/70">Experience</p>
+              <p class="font-display text-4xl mt-1"><span class="counter" data-count="8">0</span>+</p>
+              <p class="text-xs text-cream/70">Years of guidance</p>
+            </article>
+            <article class="glass rounded-2xl p-4 text-cream shadow-luxe sm:col-span-2 lg:col-span-1">
+              <p class="text-[0.65rem] tracking-[0.25em] uppercase text-cream/70">Daily Sessions</p>
+              <p class="font-display text-4xl mt-1"><span class="counter" data-count="6">0</span></p>
+              <p class="text-xs text-cream/70">Carefully crafted classes every day</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="scroll-indicator absolute left-1/2 -translate-x-1/2 bottom-8 text-cream/85 text-[11px] uppercase tracking-[0.25em] flex flex-col items-center gap-2">
+          Scroll
+          <span class="w-[1px] h-12 bg-gradient-to-b from-cream/90 to-transparent animate-pulseSoft"></span>
+        </div>
+      </div>
+    </section>
+
+    <svg class="section-divider text-cream dark:text-[#1a231e]" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H1440V58.5C1307.5 95.5 1141.5 121 951 118C730 114.5 544.5 63 334 53.5C177.5 46 87.5 66.5 0 92V0Z" fill="currentColor"/>
+    </svg>
+
+    <section id="about" class="relative py-20 sm:py-28 bg-cream dark:bg-oliveDark/95 overflow-hidden">
+      <div class="absolute inset-0 bg-radialGlow opacity-50"></div>
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-3xl mx-auto mb-14 section-head">
+          <p class="uppercase tracking-[0.28em] text-[0.68rem] text-sage">About Us</p>
+          <h2 class="font-display text-4xl sm:text-5xl mt-3">A space to breathe, move and belong</h2>
+          <p class="mt-4 text-charcoal/70 dark:text-cream/75">Flex & Flow Studio is built around mindful movement, strength, and calm. From first-time practitioners to experienced yogis, every session is designed to support your wellbeing journey.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="relative about-image-wrap">
+            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-roseSoft/35 via-beigeWarm/30 to-gold/20 blur-sm"></div>
+            <img
+              src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=1000&q=80"
+              alt="Portrait of yoga coach Rinku Bahety"
+              class="relative rounded-[2rem] shadow-luxe w-full object-cover h-[460px]"
+              loading="lazy"
+            />
+            <div class="absolute -bottom-6 -right-3 sm:right-6 glass rounded-2xl p-4 max-w-xs">
+              <p class="uppercase tracking-[0.22em] text-[0.62rem] text-sage">Meet Your Coach</p>
+              <h3 class="font-display text-2xl mt-1">Rinku Bahety</h3>
+              <p class="text-xs mt-2 text-charcoal/70 dark:text-cream/75">Certified yoga and wellness educator guiding women toward strength, grace, balance, and sustainable healthy routines.</p>
+            </div>
+          </div>
+
+          <div class="space-y-7 about-content">
+            <div>
+              <p class="uppercase tracking-[0.2em] text-[0.62rem] text-sage">Our Mission</p>
+              <p class="mt-2 text-charcoal/75 dark:text-cream/80">To create a welcoming and elegant space where movement, breathwork, and mindfulness nurture both body and mind.</p>
+            </div>
+            <div>
+              <p class="uppercase tracking-[0.2em] text-[0.62rem] text-sage">Our Vision</p>
+              <p class="mt-2 text-charcoal/75 dark:text-cream/80">To become a trusted wellness community where every woman feels empowered, supported, and deeply connected to her wellbeing.</p>
+            </div>
+
+            <ol class="space-y-4 border-l border-charcoal/15 dark:border-cream/20 pl-5">
+              <li class="timeline-item">
+                <p class="font-semibold">Mindful Foundation</p>
+                <p class="text-sm text-charcoal/70 dark:text-cream/75">Safe alignment-first teaching and breath-led movement for all levels.</p>
+              </li>
+              <li class="timeline-item">
+                <p class="font-semibold">Consistent Growth</p>
+                <p class="text-sm text-charcoal/70 dark:text-cream/75">Structured practices that support strength, flexibility, and emotional resilience.</p>
+              </li>
+              <li class="timeline-item">
+                <p class="font-semibold">Community Belonging</p>
+                <p class="text-sm text-charcoal/70 dark:text-cream/75">A nurturing studio culture built on trust, encouragement, and authentic connection.</p>
+              </li>
+            </ol>
+
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <article class="glass rounded-xl p-3 text-center shadow-soft">
+                <p class="text-[0.62rem] uppercase tracking-[0.2em] text-sage">Happy Members</p>
+                <p class="font-display text-3xl mt-1"><span class="counter" data-count="500">0</span>+</p>
+              </article>
+              <article class="glass rounded-xl p-3 text-center shadow-soft">
+                <p class="text-[0.62rem] uppercase tracking-[0.2em] text-sage">Years Exp</p>
+                <p class="font-display text-3xl mt-1"><span class="counter" data-count="8">0</span>+</p>
+              </article>
+              <article class="glass rounded-xl p-3 text-center shadow-soft">
+                <p class="text-[0.62rem] uppercase tracking-[0.2em] text-sage">Rating</p>
+                <p class="font-display text-3xl mt-1"><span class="counter" data-count="5">0</span><span class="text-xl">★</span></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="py-20 sm:py-28 bg-[#efe8dd] dark:bg-[#1f2a24] relative overflow-hidden">
+      <div class="absolute -left-32 top-10 w-72 h-72 rounded-full bg-roseSoft/25 blur-3xl animate-blob"></div>
+      <div class="absolute -right-28 bottom-0 w-80 h-80 rounded-full bg-gold/20 blur-3xl animate-blob" style="animation-delay: 2s"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative">
+        <div class="text-center max-w-2xl mx-auto mb-10 section-head">
+          <p class="uppercase tracking-[0.28em] text-[0.68rem] text-sage">Schedule</p>
+          <h2 class="font-display text-4xl sm:text-5xl mt-3">Weekly Schedule</h2>
+          <p class="mt-3 text-charcoal/70 dark:text-cream/75">Choose your rhythm. Explore classes designed for early energy, balanced afternoons, and restful evenings.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-8" id="scheduleFilters" aria-label="Schedule filters">
+          <button class="schedule-filter active px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-day="all">All Days</button>
+          <button class="schedule-filter px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-day="weekday">Weekdays</button>
+          <button class="schedule-filter px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-day="weekend">Weekend</button>
+          <button class="schedule-filter px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-day="today">Today</button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5" id="scheduleCards">
+          <article class="schedule-card glass rounded-2xl p-5 shadow-soft" data-day="weekday">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-2xl">Early Flow</h3>
+              <span class="text-[0.62rem] uppercase tracking-[0.18em] text-sage">Mon - Fri</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li class="flex justify-between"><span>Morning Yoga</span><span>6:00 AM - 7:00 AM</span></li>
+              <li class="flex justify-between"><span>Stretch & Breathe</span><span>7:15 AM - 8:00 AM</span></li>
+              <li class="flex justify-between"><span>Beginner Flow</span><span>8:30 AM - 9:30 AM</span></li>
+            </ul>
+          </article>
+
+          <article class="schedule-card glass rounded-2xl p-5 shadow-soft ring-1 ring-gold/45" data-day="weekday today">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-2xl">Active Glow</h3>
+              <span class="text-[0.62rem] uppercase tracking-[0.18em] text-gold">Today Highlight</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li class="flex justify-between"><span>Power Yoga</span><span>5:00 PM - 6:00 PM</span></li>
+              <li class="flex justify-between"><span>Core & Balance</span><span>6:15 PM - 7:00 PM</span></li>
+              <li class="flex justify-between"><span>Meditation</span><span>7:15 PM - 7:45 PM</span></li>
+            </ul>
+          </article>
+
+          <article class="schedule-card glass rounded-2xl p-5 shadow-soft" data-day="weekend">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-2xl">Sunset Slow</h3>
+              <span class="text-[0.62rem] uppercase tracking-[0.18em] text-sage">Sat - Sun</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li class="flex justify-between"><span>Gentle Flow</span><span>5:30 PM - 6:30 PM</span></li>
+              <li class="flex justify-between"><span>Yin & Restore</span><span>6:45 PM - 7:30 PM</span></li>
+              <li class="flex justify-between"><span>Sound Relaxation</span><span>7:40 PM - 8:10 PM</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="py-20 sm:py-28 bg-cream dark:bg-oliveDark/95">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-12 section-head">
+          <p class="uppercase tracking-[0.28em] text-[0.68rem] text-sage">Services</p>
+          <h2 class="font-display text-4xl sm:text-5xl mt-3">What we offer</h2>
+          <p class="mt-3 text-charcoal/70 dark:text-cream/75">Curated wellness offerings for strength, mobility, calmness, and conscious living.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">01</span>
+              <h3 class="font-display text-2xl mt-3">Yoga Classes</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Hatha, vinyasa, and mixed-level flows built with precision and grace.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">02</span>
+              <h3 class="font-display text-2xl mt-3">Meditation Classes</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Guided stillness and breath techniques to calm the nervous system.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">03</span>
+              <h3 class="font-display text-2xl mt-3">Prenatal Care</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Safe and nurturing movement for mothers through every trimester.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">04</span>
+              <h3 class="font-display text-2xl mt-3">Power Yoga</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Athletic strength classes for endurance, core, and confidence.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">05</span>
+              <h3 class="font-display text-2xl mt-3">Yin & Restore</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Deep release practices focused on mobility and recovery.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">06</span>
+              <h3 class="font-display text-2xl mt-3">Sound Healing</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Restorative sound sessions to support emotional and mental wellbeing.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">07</span>
+              <h3 class="font-display text-2xl mt-3">Women Circle</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Community gatherings for conversation, reflection, and shared growth.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">08</span>
+              <h3 class="font-display text-2xl mt-3">Corporate Wellness</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Custom workplace sessions to improve focus, posture, and stress management.</p>
+            </div>
+          </article>
+
+          <article class="service-card rounded-2xl p-[1px] bg-gradient-to-br from-gold/55 via-roseSoft/55 to-transparent">
+            <div class="glass rounded-2xl p-5 h-full">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-gold/20 text-gold">09</span>
+              <h3 class="font-display text-2xl mt-3">Online Programs</h3>
+              <p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Live and recorded sessions for flexibility without compromising quality.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits" class="py-20 sm:py-28 bg-[#f1ece2] dark:bg-[#1b241f]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-12 section-head">
+          <p class="uppercase tracking-[0.28em] text-[0.68rem] text-sage">Benefits</p>
+          <h2 class="font-display text-4xl sm:text-5xl mt-3">Crafted for your wellbeing</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[180px] gap-4">
+          <article class="feature-card glass rounded-2xl p-5 lg:col-span-2 lg:row-span-2 shadow-soft">
+            <h3 class="font-display text-3xl">Expert Guidance</h3>
+            <p class="mt-3 text-sm text-charcoal/70 dark:text-cream/75">Every class is led with deep attention to alignment, breath, and your individual needs.</p>
+          </article>
+          <article class="feature-card glass rounded-2xl p-5 shadow-soft"><h3 class="font-display text-2xl">Calm Energy</h3><p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Balanced routines for sustainable vitality.</p></article>
+          <article class="feature-card glass rounded-2xl p-5 shadow-soft"><h3 class="font-display text-2xl">Safe Practice</h3><p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Accessible options for every stage.</p></article>
+          <article class="feature-card glass rounded-2xl p-5 shadow-soft"><h3 class="font-display text-2xl">Holistic Focus</h3><p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Movement, breathwork, recovery, and mindfulness.</p></article>
+          <article class="feature-card glass rounded-2xl p-5 shadow-soft"><h3 class="font-display text-2xl">Community</h3><p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">A warm and encouraging women-first space.</p></article>
+          <article class="feature-card glass rounded-2xl p-5 shadow-soft"><h3 class="font-display text-2xl">Flexible Timings</h3><p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Morning and evening classes that fit your life.</p></article>
+          <article class="feature-card glass rounded-2xl p-5 shadow-soft"><h3 class="font-display text-2xl">Visible Progress</h3><p class="text-sm mt-2 text-charcoal/70 dark:text-cream/75">Trackable improvements in mobility and strength.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="py-20 sm:py-28 bg-cream dark:bg-oliveDark/95">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-10 section-head">
+          <p class="uppercase tracking-[0.28em] text-[0.68rem] text-sage">Gallery</p>
+          <h2 class="font-display text-4xl sm:text-5xl mt-3">Moments from the studio</h2>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-7" id="galleryFilters" aria-label="Gallery category filters">
+          <button class="gallery-filter active px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-filter="all">All</button>
+          <button class="gallery-filter px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-filter="studio">Studio</button>
+          <button class="gallery-filter px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-filter="sessions">Sessions</button>
+          <button class="gallery-filter px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25 text-sm" data-filter="community">Community</button>
+        </div>
+
+        <div class="masonry" id="galleryGrid">
+          <figure class="masonry-item group cursor-pointer" data-category="community">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Happy wellness community event group" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+          <figure class="masonry-item group cursor-pointer" data-category="sessions">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80" alt="Women practicing yoga in class" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+          <figure class="masonry-item group cursor-pointer" data-category="studio">
+            <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=80" alt="Meditation room with soft lighting" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+          <figure class="masonry-item group cursor-pointer" data-category="studio">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80" alt="Nature-inspired yoga studio interior" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+          <figure class="masonry-item group cursor-pointer" data-category="sessions">
+            <img src="https://images.unsplash.com/photo-1599447421389-a22f7d0f0e6e?auto=format&fit=crop&w=900&q=80" alt="Instructor guiding mindful movement" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+          <figure class="masonry-item group cursor-pointer" data-category="community">
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80" alt="Community celebration at studio" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+          <figure class="masonry-item group cursor-pointer" data-category="sessions">
+            <img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=900&q=80" alt="Group yoga session in elegant studio" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+          <figure class="masonry-item group cursor-pointer" data-category="community">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80" alt="Wellness lifestyle smiles" class="rounded-2xl w-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="py-20 sm:py-28 bg-[#f1ece2] dark:bg-[#1b241f] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-10 section-head">
+          <p class="uppercase tracking-[0.28em] text-[0.68rem] text-sage">Testimonials</p>
+          <h2 class="font-display text-4xl sm:text-5xl mt-3">Words from Flex & Flow Fam</h2>
+        </div>
+
+        <div class="relative">
+          <div id="testimonialTrack" class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth">
+            <article class="testimonial-card min-w-[290px] sm:min-w-[360px] lg:min-w-[420px] glass rounded-2xl p-5 shadow-soft snap-start">
+              <p class="text-gold">★★★★★</p>
+              <p class="mt-2 text-sm text-charcoal/75 dark:text-cream/80">The classes transformed my flexibility and confidence. The atmosphere is calm, graceful, and welcoming every single day.</p>
+              <div class="mt-4 flex items-center gap-3"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Member Sneha S" class="w-11 h-11 rounded-full object-cover" loading="lazy" /><div><p class="font-semibold">Sneha S.</p><p class="text-xs text-charcoal/60 dark:text-cream/65">Member</p></div></div>
+            </article>
+            <article class="testimonial-card min-w-[290px] sm:min-w-[360px] lg:min-w-[420px] glass rounded-2xl p-5 shadow-soft snap-start">
+              <p class="text-gold">★★★★★</p>
+              <p class="mt-2 text-sm text-charcoal/75 dark:text-cream/80">Rinku ma'am guides with so much care. I feel stronger, calmer, and much more connected to my body.</p>
+              <div class="mt-4 flex items-center gap-3"><img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80" alt="Member Vijaya Merchant" class="w-11 h-11 rounded-full object-cover" loading="lazy" /><div><p class="font-semibold">Vijaya Merchant</p><p class="text-xs text-charcoal/60 dark:text-cream/65">Member</p></div></div>
+            </article>
+            <article class="testimonial-card min-w-[290px] sm:min-w-[360px] lg:min-w-[420px] glass rounded-2xl p-5 shadow-soft snap-start">
+              <p class="text-gold">★★★★★</p>
+              <p class="mt-2 text-sm text-charcoal/75 dark:text-cream/80">A beautiful space for women. Every session is thoughtfully planned and the community energy is wonderful.</p>
+              <div class="mt-4 flex items-center gap-3"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=200&q=80" alt="Member Zainab Memon" class="w-11 h-11 rounded-full object-cover" loading="lazy" /><div><p class="font-semibold">Zainab Memon</p><p class="text-xs text-charcoal/60 dark:text-cream/65">Member</p></div></div>
+            </article>
+            <article class="testimonial-card min-w-[290px] sm:min-w-[360px] lg:min-w-[420px] glass rounded-2xl p-5 shadow-soft snap-start">
+              <p class="text-gold">★★★★★</p>
+              <p class="mt-2 text-sm text-charcoal/75 dark:text-cream/80">Perfect blend of fitness and mindfulness. I actually look forward to every class now.</p>
+              <div class="mt-4 flex items-center gap-3"><img src="https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?auto=format&fit=crop&w=200&q=80" alt="Member Divya Mittal" class="w-11 h-11 rounded-full object-cover" loading="lazy" /><div><p class="font-semibold">Divya Mittal</p><p class="text-xs text-charcoal/60 dark:text-cream/65">Member</p></div></div>
+            </article>
+            <article class="testimonial-card min-w-[290px] sm:min-w-[360px] lg:min-w-[420px] glass rounded-2xl p-5 shadow-soft snap-start">
+              <p class="text-gold">★★★★★</p>
+              <p class="mt-2 text-sm text-charcoal/75 dark:text-cream/80">From posture to peace of mind, the improvement has been amazing. Highly recommended.</p>
+              <div class="mt-4 flex items-center gap-3"><img src="https://images.unsplash.com/photo-1464863979621-258859e62245?auto=format&fit=crop&w=200&q=80" alt="Member Sakshi Taneja" class="w-11 h-11 rounded-full object-cover" loading="lazy" /><div><p class="font-semibold">Sakshi Taneja</p><p class="text-xs text-charcoal/60 dark:text-cream/65">Member</p></div></div>
+            </article>
+          </div>
+
+          <div class="mt-4 flex justify-center gap-3">
+            <button id="prevTestimonial" class="magnetic px-4 py-2 rounded-full border border-charcoal/20 dark:border-cream/25">Prev</button>
+            <button id="nextTestimonial" class="magnetic px-4 py-2 rounded-full bg-oliveDark text-cream dark:bg-gold dark:text-charcoal">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 sm:py-28 bg-cream dark:bg-oliveDark/95 relative">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <div class="contact-info">
+            <p class="uppercase tracking-[0.28em] text-[0.68rem] text-sage">Get in Touch</p>
+            <h2 class="font-display text-4xl sm:text-5xl mt-2">Begin your journey with us</h2>
+            <p class="mt-4 text-charcoal/70 dark:text-cream/75">Leave your details and our team will connect with class options tailored for your goals.</p>
+
+            <div class="mt-7 space-y-3">
+              <article class="glass rounded-2xl p-4 flex items-start gap-3 shadow-soft">
+                <span class="w-10 h-10 rounded-xl bg-oliveDark/10 dark:bg-cream/10 grid place-items-center">📍</span>
+                <div>
+                  <p class="font-semibold">Visit Us</p>
+                  <p class="text-sm text-charcoal/70 dark:text-cream/75">Flex & Flow Studio, Jaipur, Rajasthan</p>
+                </div>
+              </article>
+              <article class="glass rounded-2xl p-4 flex items-start gap-3 shadow-soft">
+                <span class="w-10 h-10 rounded-xl bg-gold/20 grid place-items-center">📞</span>
+                <div>
+                  <p class="font-semibold">Call Us</p>
+                  <p class="text-sm text-charcoal/70 dark:text-cream/75">+91 98765 43210</p>
+                </div>
+              </article>
+              <article class="glass rounded-2xl p-4 flex items-start gap-3 shadow-soft">
+                <span class="w-10 h-10 rounded-xl bg-roseSoft/30 grid place-items-center">💬</span>
+                <div>
+                  <p class="font-semibold">WhatsApp</p>
+                  <p class="text-sm text-charcoal/70 dark:text-cream/75">+91 98765 43210</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <form class="glass rounded-3xl p-5 sm:p-6 shadow-luxe" aria-label="Contact form">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="input-wrap relative"><input id="name" type="text" placeholder=" " required /><label for="name">Name</label></div>
+              <div class="input-wrap relative"><input id="phone" type="tel" placeholder=" " required /><label for="phone">Phone</label></div>
+            </div>
+            <div class="input-wrap relative mt-3"><input id="email" type="email" placeholder=" " /><label for="email">Email</label></div>
+            <div class="input-wrap relative mt-3">
+              <select id="interest" required>
+                <option value="" selected disabled></option>
+                <option>Yoga Classes</option>
+                <option>Meditation</option>
+                <option>Power Yoga</option>
+                <option>Beginner Program</option>
+              </select>
+              <label for="interest">Interested In</label>
+            </div>
+            <div class="input-wrap relative mt-3"><textarea id="message" rows="4" placeholder=" "></textarea><label for="message">Message</label></div>
+            <button type="submit" class="magnetic mt-4 w-full rounded-xl bg-oliveDark text-cream dark:bg-gold dark:text-charcoal py-3 font-semibold">Book a Free Discovery Call</button>
+          </form>
+        </div>
+
+        <div class="mt-8 rounded-3xl overflow-hidden shadow-soft border border-charcoal/10 dark:border-cream/15">
+          <iframe
+            title="Flex & Flow Studio Location"
+            src="https://www.google.com/maps?q=Jaipur%2CRajasthan&output=embed"
+            width="100%"
+            height="310"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-oliveDark text-cream py-12 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30 bg-grain [background-size:3px_3px]" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+        <div>
+          <h3 class="font-display text-3xl">Flex & Flow Studio</h3>
+          <p class="mt-2 text-sm text-cream/75">Luxury wellness experiences crafted with care, community, and calm.</p>
+          <div class="flex gap-3 mt-4 text-sm">
+            <a href="#" aria-label="Instagram" class="w-9 h-9 grid place-items-center rounded-full bg-cream/10 hover:bg-cream/20 transition">IG</a>
+            <a href="#" aria-label="Facebook" class="w-9 h-9 grid place-items-center rounded-full bg-cream/10 hover:bg-cream/20 transition">FB</a>
+            <a href="#" aria-label="YouTube" class="w-9 h-9 grid place-items-center rounded-full bg-cream/10 hover:bg-cream/20 transition">YT</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="uppercase tracking-[0.2em] text-[0.65rem] text-cream/65">Quick Links</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#about" class="hover:text-gold transition">About Us</a></li>
+            <li><a href="#schedule" class="hover:text-gold transition">Schedule</a></li>
+            <li><a href="#services" class="hover:text-gold transition">Services</a></li>
+            <li><a href="#contact" class="hover:text-gold transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="uppercase tracking-[0.2em] text-[0.65rem] text-cream/65">Contact</p>
+          <ul class="mt-3 space-y-2 text-sm text-cream/85">
+            <li>Jaipur, Rajasthan</li>
+            <li>+91 98765 43210</li>
+            <li>hello@flexflowstudio.in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-5 border-t border-cream/15 text-xs text-cream/70 flex flex-wrap justify-between gap-2">
+        <p>© 2026 Flex & Flow Studio. All rights reserved.</p>
+        <p>Designed with intention for mindful living.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backTop" class="fixed bottom-5 right-5 z-50 hidden w-11 h-11 rounded-full bg-charcoal text-cream dark:bg-gold dark:text-charcoal shadow-luxe" aria-label="Back to top">↑</button>
+  <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" class="floating-whatsapp fixed bottom-5 left-5 z-50 w-12 h-12 rounded-full bg-[#25D366] text-white grid place-items-center" aria-label="Chat on WhatsApp">WA</a>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button id="lightboxClose" class="absolute top-4 right-4 text-white text-2xl" aria-label="Close lightbox">×</button>
+    <img id="lightboxImage" src="" alt="Gallery expanded view" class="max-w-[95vw] max-h-[86vh] rounded-2xl shadow-luxe" />
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.3.25/dist/lenis.min.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
